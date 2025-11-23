@@ -1,11 +1,14 @@
+commenthub:
+  security:
+    secret: QFxH]$9S7h/#LVtOm'sY[%C2{r/Iv&Cys(+ETH~lN[bX6>T}+N_BF%[iyA+f=7i
 spring:
+  application:
+    name: CommentHub
   datasource:
     driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://localhost:5432/DB_COMMENT_HUB
     username: postgres
     password: postgres
-  application:
-    name: CommentHub
   jpa:
     hibernate:
       ddl-auto: update
@@ -18,6 +21,3 @@ springdoc:
     path: /swagger-ui.html
   api-docs:
     path: /v3/api-docs
-commenthub:
-  security:
-    secret: QFxH]$9S7h/#LVtOm'sY[%C2{r/Iv&Cys(+ETH~lN[bX6>T}+N_BF%[iyA+f=7i

@@ -11,6 +11,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -24,6 +25,19 @@ public class GlobalExceptionHandler {
 
     public GlobalExceptionHandler(br.com.comment_hub.repository.ErrorLogRepository errorLogRepository) {
         this.errorLogRepository = errorLogRepository;
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public final ResponseEntity<ExceptionResponse> noResourceFound(NoResourceFoundException e, WebRequest request) {
+        ExceptionResponse exceptionResponse = new ExceptionResponse(
+                new Date().toString(),
+                String.valueOf(HttpStatus.NOT_FOUND.value()),
+                e.getClass().getSimpleName(),
+                "Recurso não encontrado",
+                request.getDescription(false)
+        );
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(exceptionResponse);
     }
 
     private Map<String, List<String>> getErrorsMap(List<String> errors) {

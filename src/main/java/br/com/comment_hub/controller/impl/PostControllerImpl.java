@@ -27,8 +27,8 @@ public class PostControllerImpl implements PostController {
         this.postService = postService;
     }
 
-    @Override
-    @PostMapping("/")
+    @Override()
+    @PostMapping()
     @PreAuthorize("hasAuthority('post:write')")
     public ResponseEntity<Map<String, Object>> create(@Valid @RequestBody PostRequest postRequest) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -40,7 +40,7 @@ public class PostControllerImpl implements PostController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @Override
+    @Override()
     @GetMapping("/{id}")
     public ResponseEntity<Map<String, Object>> findById(@PathVariable Long id) {
         Map<String, Object> response = postService.findById(id);
@@ -48,8 +48,8 @@ public class PostControllerImpl implements PostController {
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
-    @Override
-    @GetMapping("/")
+    @Override()
+    @GetMapping()
     public ResponseEntity<Map<String, Object>> findAll(
             @RequestParam @Min(0) int page,
             @RequestParam @Min(0) @Max(10) int size,
@@ -63,7 +63,7 @@ public class PostControllerImpl implements PostController {
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
-    @Override
+    @Override()
     @PutMapping("/{id}")
     @PreAuthorize("hasAuthority('post:write')")
     public ResponseEntity<Map<String, Object>> update(
@@ -79,7 +79,7 @@ public class PostControllerImpl implements PostController {
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
-    @Override
+    @Override()
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAuthority('post:write')")
     public ResponseEntity<Map<String, Object>> delete(@PathVariable Long id) {
